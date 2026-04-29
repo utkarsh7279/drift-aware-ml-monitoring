@@ -1,0 +1,56 @@
+groups:
+  - name: drift-aware-alerts
+    rules:
+      - alert: HighDriftScore
+        expr: drift_score > 0.3
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High drift score detected"
+          description: "drift_score is above 0.3 for at least 2 minutes."
+
+      - alert: LowModelAccuracy
+        expr: accuracy < 0.75
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Model accuracy degraded"
+          description: "accuracy has stayed below 0.75 for 5 minutes."
+
+      - alert: FrequentRetraining
+        expr: increase(retraining_trigger_count[15m]) >= 3
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Frequent retraining events"
+          description: "3 or more retraining triggers were observed in the last 15 minutes."
+
+      - alert: DataVolumeDrop
+        expr: data_volume < 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low data volume"
+          description: "Data volume is unexpectedly low for 10 minutes."
+
+      - alert: DelayedLabelAccuracyDrop
+        expr: delayed_label_accuracy_drop > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Delayed-label accuracy drop detected"
+          description: "delayed_label_accuracy_drop has stayed above 0.05 for 5 minutes."
+
+      - alert: ManyDriftedFeatures
+        expr: sum(feature_drift_detected) >= 3
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Multiple features are drifting"
+          description: "3 or more feature positions are currently flagged with drift."

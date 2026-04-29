@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: drift-aware-ml-monitoring-pipeline
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_NAME
+        value: Drift-Aware ML Monitoring Pipeline
+      - key: APP_ENV
+        value: production
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        value: 8000
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: drift-aware-postgres
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: drift-aware-postgres
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: drift-aware-postgres
+          property: database
+      - key: DATABASE_USER
+        fromDatabase:
+          name: drift-aware-postgres
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: drift-aware-postgres
+          property: password
+
+databases:
+  - name: drift-aware-postgres
+    plan: free
