@@ -369,7 +369,7 @@ For cloud deployments, typical adaptations include:
 ### Render Deployment
 
 The repository now includes a `render.yaml` manifest for deploying the web app on Render.
-It exposes a mobile-responsive landing page at `/`, API health at `/api/v1/health`, and the Swagger UI at `/docs`.
+It exposes a mobile-responsive landing page at `/`, API health at `/health`, and the Swagger UI at `/docs`.
 
 If you need uninterrupted 24/7 availability, use an always-on hosting plan for the web service and database.
 Free hosting tiers may pause when idle depending on the provider.
@@ -403,3 +403,18 @@ Automated CI is included in `.github/workflows/ci.yml` and runs:
 - Python compile checks
 - Grafana JSON validation
 - pytest suite
+
+## Automatic image builds (CI)
+
+This repository contains a GitHub Actions workflow that builds a Docker image and publishes it to GitHub Container Registry (GHCR) on each push to `main`.
+
+After a push, the image will be available at `ghcr.io/<your-gh-user>/drift-aware-ml-monitoring:<commit-sha>`.
+
+Deploying the image to a managed host (examples):
+
+- Render (Image deploy): create a new Web Service, choose "Docker image", and supply the GHCR image reference above. Attach a managed Postgres and set the `DATABASE_*` env vars.
+- Fly.io: install `flyctl`, run `fly launch --image ghcr.io/<your-gh-user>/drift-aware-ml-monitoring:<commit-sha>`, create a Postgres via `fly postgres create`, and set envs as described.
+- Google Cloud Run: push image to `gcr.io/<project>/...` (workflow can be extended) and deploy with `gcloud run deploy`.
+
+Notes on always-on availability: free tiers typically scale-to-zero when idle. To guarantee immediate availability at all times, pick an always-on plan or set minimum instances if the provider supports it.
+

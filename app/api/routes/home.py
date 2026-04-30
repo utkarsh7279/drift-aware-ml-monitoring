@@ -32,6 +32,7 @@ def build_homepage_html() -> str:
 
     * {
       box-sizing: border-box;
+      font-family: inherit;
     }
 
     html {
@@ -42,6 +43,8 @@ def build_homepage_html() -> str:
       margin: 0;
       min-height: 100vh;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
       color: var(--text);
       background:
         radial-gradient(circle at top left, rgba(96, 165, 250, 0.34), transparent 28%),
@@ -95,7 +98,9 @@ def build_homepage_html() -> str:
       align-items: center;
       gap: 12px;
       font-weight: 700;
+      font-size: 1rem;
       letter-spacing: 0.01em;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .brand-mark {
@@ -120,6 +125,8 @@ def build_homepage_html() -> str:
       background: rgba(11, 20, 35, 0.7);
       color: var(--muted);
       font-size: 0.92rem;
+      font-weight: 500;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .hero-grid {
@@ -132,9 +139,11 @@ def build_homepage_html() -> str:
     h1 {
       margin: 0 0 16px;
       font-size: clamp(2.2rem, 5vw, 4.6rem);
+      font-weight: 700;
       line-height: 0.95;
       letter-spacing: -0.05em;
       max-width: 10ch;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .lede {
@@ -142,7 +151,9 @@ def build_homepage_html() -> str:
       margin: 0 0 24px;
       color: var(--muted);
       font-size: clamp(1rem, 2vw, 1.12rem);
+      font-weight: 400;
       line-height: 1.72;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .actions {
@@ -160,8 +171,10 @@ def build_homepage_html() -> str:
       padding: 0 18px;
       border-radius: 14px;
       font-weight: 700;
+      font-size: 1rem;
       border: 1px solid transparent;
       transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .button:hover {
@@ -201,12 +214,15 @@ def build_homepage_html() -> str:
       font-size: 1.65rem;
       font-weight: 800;
       margin-bottom: 6px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .stat-label {
       color: var(--muted);
       line-height: 1.5;
       font-size: 0.96rem;
+      font-weight: 400;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .section {
@@ -225,6 +241,8 @@ def build_homepage_html() -> str:
     .panel h2 {
       margin: 0 0 10px;
       font-size: 1.05rem;
+      font-weight: 700;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .feature-card p,
@@ -233,6 +251,9 @@ def build_homepage_html() -> str:
       margin: 0;
       color: var(--muted);
       line-height: 1.65;
+      font-weight: 400;
+      font-size: 0.95rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .panel {
@@ -252,12 +273,15 @@ def build_homepage_html() -> str:
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .endpoint strong {
       display: block;
       margin-bottom: 6px;
       color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
     }
 
     .footer {
@@ -265,6 +289,8 @@ def build_homepage_html() -> str:
       color: var(--muted);
       font-size: 0.95rem;
       text-align: center;
+      font-weight: 400;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     @media (max-width: 920px) {
@@ -328,7 +354,7 @@ def build_homepage_html() -> str:
           </p>
           <div class="actions">
             <a class="button primary" href="/docs">Explore API docs</a>
-            <a class="button secondary" href="/api/v1/health">Check health</a>
+            <a class="button secondary" href="/health">Check health</a>
           </div>
         </div>
 
@@ -373,15 +399,15 @@ def build_homepage_html() -> str:
       <p>Use these links after deployment to verify the app and its monitoring surfaces.</p>
       <div class="endpoints">
         <div class="endpoint">
-          <strong><a href="/api/v1/health">/api/v1/health</a></strong>
+          <strong><a href="/health">/health</a></strong>
           <span>Basic liveness check for uptime monitoring.</span>
         </div>
         <div class="endpoint">
-          <strong><a href="/api/v1/metrics">/api/v1/metrics</a></strong>
+          <strong><a href="/metrics">/metrics</a></strong>
           <span>Prometheus exposition endpoint with current gauges.</span>
         </div>
         <div class="endpoint">
-          <strong><a href="/api/v1/drift">/api/v1/drift</a></strong>
+          <strong><a href="/drift">/drift</a></strong>
           <span>Current drift snapshot and feature diagnostics.</span>
         </div>
         <div class="endpoint">
